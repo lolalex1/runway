@@ -1,93 +1,74 @@
 # Runway
 
-A simple, modern take on **true expense planning**.
+A React and TypeScript UI prototype for manual expense planning. Runway explores how people could organise income and expenses and understand upcoming spending without connecting a bank account.
 
-Runway helps you forecast your money — not track it.
-No bank connections. No logins. No scraped data.
-Just honest, manual inputs and clear projections.
+**Status: early UI prototype using sample data.** The current screens demonstrate interface concepts. They do not yet provide a complete cash-flow forecasting or household finance application.
 
----
+## Current implementation
 
-## ✨ What is Runway?
+- An application shell with navigation between Calendar, People, Shared and Settings views.
+- Calendar cards for January, February and March using sample descriptions, trend values and savings amounts.
+- A People screen showing sample person cards.
+- Interface components built with React, TypeScript, Tailwind CSS and shadcn/ui, with animation using Framer Motion.
 
-Most finance apps show you where your money *went*.
+## Known limitations
 
-Runway shows you whether you can *afford what’s coming next*.
+- The welcome message and displayed balance are hardcoded sample values.
+- Calendar values and person details are sample data rather than a completed forecasting or account system.
+- Shared and Settings currently display placeholder content.
+- Some person images reference externally hosted URLs and may become unavailable.
+- Data persistence and a complete forecasting workflow are not established features of this prototype.
 
-It’s a sandbox-style planning tool designed to answer questions like:
-- “Can we afford this holiday?”
-- “What happens if groceries run high this month?”
-- “How long does my money last if income changes?”
-- “Are we still safe if I spend this now?”
+## Intended direction
 
-All without linking bank accounts or sharing sensitive data.
+The longer-term idea is a planning tool where users enter income, recurring costs, variable spending and one-off events, then compare the effect on future balances. Scenario comparisons, shared-expense rules and savings-threshold indicators are development goals, rather than claims about the current implementation.
 
----
+## Run locally
 
-## 🧠 Core Ideas
+Install Node.js and npm compatible with Vite 7, then clone the repository and install its locked dependencies:
 
-- **Forecast-first**  
-  The app opens directly to a month-by-month projection of your balance.
+```sh
+git clone https://github.com/lolalex1/runway.git
+cd runway/runway-app
+npm ci
+npm run dev
+```
 
-- **Manual by design**  
-  You stay in full control. Nothing is imported, synced, or assumed.
+Open the local URL printed by Vite in your terminal.
 
-- **Scenario-aware**  
-  Model best-case, expected, and worst-case spending.
+### Available commands
 
-- **People & Shared costs**  
-  Support for individuals and shared household expenses with split rules.
+Run these commands from `runway-app/`:
 
-- **Green / Yellow / Red safety indicators**  
-  Instantly see when projections fall below your minimum savings threshold.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Vite development server. |
+| `npm run build` | Run the TypeScript build and create the Vite production bundle. |
+| `npm run preview` | Preview a previously built bundle locally. |
+| `npm run lint` | Run ESLint. |
 
----
+These commands are defined in `runway-app/package.json`. The package does not currently define an automated test command.
 
-## 🧩 How it works
+## Project structure
 
-Runway is built around composable “segments”:
-- Income
-- Subscriptions
-- Fixed expenses
-- Variable spending (ranges)
-- One-off events (holidays, big purchases, etc.)
+```text
+runway-app/
+  public/             Static assets
+  src/
+    components/       Reusable interface components
+    lib/              Supporting utilities
+    pages/            Calendar and People screens
+    App.tsx           Application shell and view selection
+    main.tsx          React entry point
+  package.json        Dependencies and development commands
+  vite.config.ts      Vite configuration
+```
 
-Each segment contributes to a unified cashflow forecast.
-All segments are visible at once — no hidden dashboards, no mode switching.
+## Stack
 
----
+React 19, TypeScript, Vite 7, Tailwind CSS 4, shadcn/ui and Radix UI components, Framer Motion, date-fns and React DayPicker.
 
-## 🔒 Privacy-first by default
+## Author
 
-- No bank connections
-- No external APIs
-- No background syncing
-- Data stays local
-
-Runway treats your finances as a **planning problem**, not a data-mining opportunity.
-
----
-
-## 🛠 Tech Stack (Prototype)
-
-- React + TypeScript
-- Vite
-- Tailwind CSS
-- shadcn/ui
-
----
-
-## 🚧 Status
-
-This project is an active prototype.
-The focus is on UX clarity, forecasting logic, and iteration speed.
-
----
-
-## 📌 Why this exists
-
-Runway was built to solve a real problem:
-planning future spending without giving up privacy or control.
-
-It’s designed to feel calm, fast, and honest —  
-more like a canvas than a dashboard.
+[Alex Atanasovski](https://github.com/lolalex1)  
+[LinkedIn](https://www.linkedin.com/in/alex-atanasovski-172144348/)
